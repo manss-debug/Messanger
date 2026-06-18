@@ -41,13 +41,33 @@ function getReadBucket(readState, userId) {
     return readState[key];
 }
 
+function buildNetworkErrorMessage(path) {
+    if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
+        return "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u0432\u044f\u0437\u0430\u0442\u044c\u0441\u044f \u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u043e\u043c. \u041e\u0442\u043a\u0440\u043e\u0439\u0442\u0435 \u0438\u043d\u0442\u0435\u0440\u0444\u0435\u0439\u0441 \u0447\u0435\u0440\u0435\u0437 \u0437\u0430\u043f\u0443\u0449\u0435\u043d\u043d\u043e\u0435 Spring Boot \u043f\u0440\u0438\u043b\u043e\u0436\u0435\u043d\u0438\u0435.";
+    }
+
+    let targetOrigin = window.location.origin;
+    try {
+        targetOrigin = new URL(path, window.location.href).origin;
+    } catch (error) {
+        targetOrigin = window.location.origin;
+    }
+
+    return `\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0441\u0432\u044f\u0437\u0430\u0442\u044c\u0441\u044f \u0441 \u0441\u0435\u0440\u0432\u0435\u0440\u043e\u043c ${targetOrigin}. \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435, \u0447\u0442\u043e Spring Boot \u0437\u0430\u043f\u0443\u0449\u0435\u043d \u0438 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0430 \u043e\u0442\u043a\u0440\u044b\u0442\u0430 \u0441 \u0442\u043e\u0433\u043e \u0436\u0435 \u0430\u0434\u0440\u0435\u0441\u0430.`;
+}
+
 async function api(path, options = {}) {
     const headers = Object.assign({}, options.headers || {});
     if (options.body && !headers["Content-Type"]) {
         headers["Content-Type"] = "application/json";
     }
 
-    const response = await fetch(path, Object.assign({}, options, { headers }));
+    let response;
+    try {
+        response = await fetch(path, Object.assign({}, options, { headers }));
+    } catch (error) {
+        throw new Error(buildNetworkErrorMessage(path));
+    }
 
     if (response.status === 204) {
         return null;
