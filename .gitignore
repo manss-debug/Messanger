@@ -1,0 +1,7 @@
+target/
+data/
+.idea/
+*.iml
+*.log
+.h2.server.properties
+
