@@ -412,6 +412,10 @@ p {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    overflow: auto;
+    padding-right: 4px;
+    padding-bottom: 4px;
+    overscroll-behavior: contain;
 }
 
 .surface {
@@ -427,6 +431,12 @@ p {
 .list-section,
 .details-card {
     padding: 20px;
+}
+
+.hero-card,
+.profile-card,
+.form-section {
+    flex-shrink: 0;
 }
 
 .hero-card {
@@ -951,6 +961,7 @@ button,
 }
 
 .rail-nav::-webkit-scrollbar,
+.sidebar-body::-webkit-scrollbar,
 .scroll-pane::-webkit-scrollbar,
 .member-list::-webkit-scrollbar,
 .message-scroll::-webkit-scrollbar {
@@ -958,6 +969,7 @@ button,
 }
 
 .rail-nav::-webkit-scrollbar-thumb,
+.sidebar-body::-webkit-scrollbar-thumb,
 .scroll-pane::-webkit-scrollbar-thumb,
 .member-list::-webkit-scrollbar-thumb,
 .message-scroll::-webkit-scrollbar-thumb {
